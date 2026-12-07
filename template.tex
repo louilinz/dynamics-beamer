@@ -1,0 +1,134 @@
+% ==========================================================================
+% DYNAMICS BEAMER — TEMPLATE INICIAL EM PORTUGUÊS (ENGENHARIA ELÉTRICA / UFPR)
+% Copie este arquivo + beamerthemedynamics.sty para iniciar uma apresentação.
+% ==========================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Opções disponíveis:
+%   preset=crimson | blue | green | purple | orange
+%   accent=HEX     (ex.: accent=0078D4)
+%   lang=pt | en   (pt usa "SEÇÃO", "Fonte:" e vírgula decimal no siunitx)
+%   nosectionpage  (desativa slides automáticos de transição de seção)
+%   nofooter       (oculta o rodapé)
+\usetheme[preset=blue,lang=pt]{dynamics}
+
+\usepackage[brazil]{babel}
+
+% --------------------------------------------------------------------------
+% METADADOS
+% --------------------------------------------------------------------------
+\title{Título da Apresentação}
+\subtitle{Subtítulo opcional do trabalho ou experimento}
+\author{Nome 1 \and Nome 2 \and Nome 3}
+\institute{UFPR — Departamento de Engenharia Elétrica (DELT)}
+\date{\today}
+% Descomente para adicionar o brasão da UFPR na capa:
+% \dynamicslogo[1.2cm]{ufpr-logo.png}
+
+\begin{document}
+
+% Capa
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% Sumário
+\begin{frame}{Sumário}{Visão Geral}
+  \dynamicssection{Estrutura da Apresentação}
+  \tableofcontents
+\end{frame}
+
+% ==========================================================================
+\section{Introdução}
+% ==========================================================================
+
+\begin{frame}{Contexto e Objetivo}
+  \begin{itemize}
+    \item Contextualização do problema analisado.
+    \item Especificações nominais: \qty{220}{\volt}, \qty{60}{\hertz}, potência de \qty{1,5}{\kilo\watt}.
+    \item Metodologia adotada pela equipe.
+  \end{itemize}
+
+  \begin{block}{Objetivo Geral}
+    Descreva aqui em uma frase direta o objetivo principal do trabalho.
+  \end{block}
+\end{frame}
+
+% ==========================================================================
+\section{Desenvolvimento}
+% ==========================================================================
+
+\begin{frame}{Modelagem e Análise}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \dynamicssection{Hipóteses do Modelo}
+      \begin{dynamicscard}
+        Liste os parâmetros adotados, componentes selecionados ou condições de contorno.
+      \end{dynamicscard}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \dynamicssection{Equação Principal}
+      \begin{dynamicseq}
+        \[
+          Z(\omega) = R + j\left(\omega L - \frac{1}{\omega C}\right)
+        \]
+        \scriptsize Impedância equivalente do circuito RLC série.
+      \end{dynamicseq}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\section{Resultados e Conclusão}
+% ==========================================================================
+
+\begin{frame}{Principais Resultados}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \dynamicskpi{\qty{96,2}{\percent}}{Rendimento Medido}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \dynamicskpi{\qty{4,7}{\kilo\ohm}}{Resistência de Carga}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \dynamicskpi{\qty{0,98}{}}{Fator de Potência}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.35cm}
+  \begin{exampleblock}{Conclusão}
+    Os resultados experimentais validaram o modelo teórico dentro da margem de erro esperada.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Referências}{Bibliografia}
+  \begin{dynamicsrefs}
+    \item SEDRA, A. S.; SMITH, K. C. \textit{Microeletrônica}. 5. ed. Pearson, 2007.
+    \item NILSSON, J. W.; RIEDEL, S. A. \textit{Circuitos Elétricos}. 10. ed. Pearson, 2016.
+  \end{dynamicsrefs}
+\end{frame}
+
+% Encerramento (sem slide extra de seção)
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[dynamicsText] (current page.north west) rectangle
+      ([yshift=-1.15cm]current page.north east);
+    \fill[dynamicsHighlight] (current page.north west) rectangle
+      ([xshift=0.22cm,yshift=-1.15cm]current page.north west);
+    \node[anchor=west,text=dynamicsBg,font=\scriptsize\bfseries]
+      at ([xshift=1.0cm,yshift=-0.575cm]current page.north west)
+      {OBRIGADO};
+
+    \node[anchor=west,text=dynamicsText,font=\LARGE\bfseries]
+      at ([xshift=1.0cm,yshift=0.4cm]current page.west)
+      {PERGUNTAS?};
+    \fill[dynamicsHighlight]
+      ([xshift=1.0cm,yshift=-0.25cm]current page.west) rectangle
+      ([xshift=3.4cm,yshift=-0.37cm]current page.west);
+    \node[anchor=west,text=dynamicsMuted,font=\small]
+      at ([xshift=1.0cm,yshift=-0.95cm]current page.west)
+      {UFPR — Engenharia Elétrica};
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}

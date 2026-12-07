@@ -1,0 +1,250 @@
+% ==========================================================================
+% DYNAMICS BEAMER — SHOWCASE / STYLEGUIDE (ENGLISH)
+% Compiles with pdfLaTeX (Overleaf default), XeLaTeX, or LuaLaTeX.
+% For Portuguese slides, use: \usetheme[preset=crimson, lang=pt]{dynamics}
+% ==========================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme[preset=crimson,lang=en]{dynamics}
+
+\usepackage{listings}
+
+% Minimal sharp-corner code listing style
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{dynamicsSurface},
+  frame=single,
+  rulecolor=\color{dynamicsBorder},
+  breaklines=true,
+  keywordstyle=\bfseries\color{dynamicsHighlight},
+  commentstyle=\color{dynamicsMuted},
+  showstringspaces=false
+}
+
+% Presentation metadata
+\title{Dynamics UI for Presentations}
+\subtitle{A sharp, high-contrast LaTeX Beamer theme for engineering and technical talks}
+\author{Luiz Felipe Linzmeyer \and Team Member 1 \and Team Member 2}
+\institute{Department of Electrical Engineering — Styleguide}
+\date{\today}
+% Optional cover logo: \dynamicslogo[1.1cm]{logo.png}
+
+\begin{document}
+
+% --------------------------------------------------------------------------
+% SLIDE 1: TITLE PAGE
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% --------------------------------------------------------------------------
+% SLIDE 2: TABLE OF CONTENTS
+% --------------------------------------------------------------------------
+\begin{frame}{Outline}{Overview}
+  \dynamicssection{Presentation Structure}
+  \tableofcontents
+\end{frame}
+
+% ==========================================================================
+\section{Design Principles}
+% ==========================================================================
+
+\begin{frame}{System Principles}{Design Tokens}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \dynamicssection{Visual Identity}
+      \begin{itemize}
+        \item High-contrast \textbf{black-on-white} palette (\texttt{\#000000} / \texttt{\#FFFFFF}).
+        \item Sharp \texttt{0px} geometry with crisp \texttt{1px} borders.
+        \item Black top bar with a configurable accent stripe.
+        \item Bilingual support (\texttt{lang=en} / \texttt{lang=pt}) with automatic SI formatting.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \dynamicssection{Team Workflow}
+      \begin{enumerate}
+        \item Styling stays isolated in \texttt{beamerthemedynamics.sty}.
+        \item Team members focus strictly on content slides.
+        \item AI tools generate slides directly using documented macros.
+      \end{enumerate}
+      \vspace{0.3cm}
+      \dynamicsbadge{Crimson \#CE1522}\;
+      \dynamicsbadge[dynamicsText]{Black \#000000}\;
+      \dynamicsbadge[dynamicsSuccess]{Success \#107C10}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\section{UI Components}
+% ==========================================================================
+
+\begin{frame}{Blocks and Cards}{Containers}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Standard Block (Dashboard Box)}
+        Used for core definitions, theorems, or concise section summaries.
+      \end{block}
+
+      \begin{alertblock}{Highlight / Alert Block}
+        Ideal for key hypotheses, constraints, or critical safety limits.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Result / Success Block}
+        Highlights validated results, target specs, or positive conclusions.
+      \end{exampleblock}
+
+      \begin{dynamicscard}
+        \textbf{Subtle Card:} great for short callouts, observations, or quick examples with a left accent bar.
+      \end{dynamicscard}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.1cm}
+  \begin{dynamicsnote}
+    \textbf{QUICK NOTE:} Dashed container (mirroring \texttt{.coupon-box} / \texttt{.dropzone}) for footnotes, assumptions, or reminders.
+  \end{dynamicsnote}
+\end{frame}
+
+\begin{frame}{KPIs and Data Tables}{Metrics}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \dynamicskpi{\qty{98.4}{\percent}}{System Efficiency}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \dynamicskpi{\qty{12}{\milli\second}}{Settling Time}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \dynamicskpi{\qty{60}{\hertz}}{Grid Frequency}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.35cm}
+  \dynamicssection{Component Mapping}
+
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{|p{0.26\textwidth}|p{0.34\textwidth}|p{0.28\textwidth}|}
+    \hline
+    \dynamicsheader{LaTeX Macro} & \dynamicsheader{Web Equivalent} & \dynamicsheader{Slide Purpose} \\
+    \hline
+    \texttt{block} & \texttt{.dashboard-box} & Concepts and panels \\
+    \arrayrulecolor{dynamicsHover}\hline
+    \texttt{dynamicscard} & \texttt{.product-card} & Callouts and notes \\
+    \hline
+    \texttt{dynamicsnote} & \texttt{.coupon-box} & Assumptions and reminders \\
+    \arrayrulecolor{dynamicsBorder}\hline
+  \end{tabular}
+\end{frame}
+
+% ==========================================================================
+\section{Engineering & Technical Content}
+% ==========================================================================
+
+\begin{frame}{Circuits and Vector Plots}{Electrical Engineering}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \dynamicssection{RC Low-Pass Filter (\texttt{circuitikz})}
+      \vspace{0.2cm}
+      \centering
+      \begin{circuitikz}[scale=0.88, transform shape]
+        \draw (0,0) to[sV, l=$v_{\text{in}}(t)$] (0,2.4)
+              to[R, l=$R = \qty{1}{\kilo\ohm}$] (3.2,2.4)
+              to[C, l=$C = \qty{1}{\micro\farad}$, v=$v_{\text{out}}$] (3.2,0)
+              -- (0,0);
+        \draw (3.2,2.4) -- (4.0,2.4) node[ocirc]{};
+        \draw (3.2,0) -- (4.0,0) node[ocirc]{};
+      \end{circuitikz}
+      \vspace{0.25cm}
+      \begin{dynamicseq}
+        \[
+          H(s) = \frac{V_{\text{out}}(s)}{V_{\text{in}}(s)} = \frac{1}{1 + sRC}, \quad f_c = \qty{159.2}{\hertz}
+        \]
+      \end{dynamicseq}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \dynamicssection{Unit Step Response (\texttt{pgfplots})}
+      \begin{tikzpicture}
+        \begin{axis}[
+          dynamicsplot,
+          xlabel={Time $t$ (\unit{\milli\second})},
+          ylabel={$v_{\text{out}}(t)$ (\unit{\volt})},
+          xmin=0, xmax=5,
+          ymin=0, ymax=1.15,
+          legend pos=south east
+        ]
+          \addplot[domain=0:5, samples=80] {1 - exp(-x)};
+          \addlegendentry{RC response ($\tau = \qty{1}{\milli\second}$)}
+          \addplot[domain=0:5, samples=2] {1};
+          \addlegendentry{Reference step}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Code and Mathematical Models}{Technical Details}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \dynamicssection{Simulation Snippet}
+\begin{lstlisting}[language=Python]
+import numpy as np
+
+R, C = 1e3, 1e-6
+fc = 1 / (2 * np.pi * R * C)
+print(f"Cutoff frequency: {fc:.2f} Hz")
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \dynamicssection{Key Formulation}
+      \begin{dynamicseq}
+        \[
+          \mathcal{F}\{x(t)\} = \int_{-\infty}^{\infty} x(t)\, e^{-j\omega t}\, dt
+        \]
+        \scriptsize Continuous-time Fourier transform used for spectral analysis.
+      \end{dynamicseq}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\section{References}
+% ==========================================================================
+
+\begin{frame}{References}{Bibliography}
+  \dynamicssection{Cited Literature}
+  \begin{dynamicsrefs}
+    \item SEDRA, A. S.; SMITH, K. C. \textit{Microelectronic Circuits}. 8th ed. Oxford University Press, 2020.
+    \item NILSSON, J. W.; RIEDEL, S. A. \textit{Electric Circuits}. 11th ed. Pearson, 2019.
+    \item OGATA, K. \textit{Modern Control Engineering}. 5th ed. Prentice Hall, 2010.
+    \item OPPENHEIM, A. V.; WILLSKY, A. S. \textit{Signals and Systems}. 2nd ed. Prentice Hall, 1997.
+  \end{dynamicsrefs}
+\end{frame}
+
+% --------------------------------------------------------------------------
+% CLOSING SLIDE (No extra section divider)
+% --------------------------------------------------------------------------
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[dynamicsText] (current page.north west) rectangle
+      ([yshift=-1.15cm]current page.north east);
+    \fill[dynamicsHighlight] (current page.north west) rectangle
+      ([xshift=0.22cm,yshift=-1.15cm]current page.north west);
+    \node[anchor=west,text=dynamicsBg,font=\scriptsize\bfseries]
+      at ([xshift=1.0cm,yshift=-0.575cm]current page.north west)
+      {THANK YOU};
+
+    \node[anchor=west,text=dynamicsText,font=\LARGE\bfseries]
+      at ([xshift=1.0cm,yshift=0.4cm]current page.west)
+      {QUESTIONS?};
+    \fill[dynamicsHighlight]
+      ([xshift=1.0cm,yshift=-0.25cm]current page.west) rectangle
+      ([xshift=3.4cm,yshift=-0.37cm]current page.west);
+    \node[anchor=west,text=dynamicsMuted,font=\small]
+      at ([xshift=1.0cm,yshift=-0.95cm]current page.west)
+      {github.com/louilinz/dynamics-beamer};
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,590 @@
+% ==========================================================================
+% DYNAMICS UI - LATEX BEAMER THEME
+% Base: Black on White | Geometry: 0px (Sharp Corners) | Configurable Accent
+% Bilingual (en/pt) & Electrical Engineering Ready (siunitx, pgfplots, circuitikz)
+% ==========================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemedynamics}[2026/12/07 Dynamics UI Beamer Theme v1.1]
+
+% --------------------------------------------------------------------------
+% 1. PACKAGES & ENGINE DETECTION
+% --------------------------------------------------------------------------
+\RequirePackage{iftex}
+\RequirePackage{kvoptions}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+\RequirePackage{array}
+\RequirePackage{calc}
+\RequirePackage{siunitx}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\RequirePackage[american,RPvoltages]{circuitikz}
+
+% --------------------------------------------------------------------------
+% 2. THEME OPTIONS
+% Usage: \usetheme[preset=blue, lang=pt]{dynamics}
+%        \usetheme[accent=0078D4, nosectionpage]{dynamics}
+% Presets: crimson (default), blue, green, purple, orange
+% Languages: en (default), pt
+% --------------------------------------------------------------------------
+\SetupKeyvalOptions{
+  family=dynamics,
+  prefix=dynamics@
+}
+
+\DeclareStringOption[CE1522]{accent}
+\DeclareStringOption[]{preset}
+\DeclareStringOption[en]{lang}
+\DeclareBoolOption[false]{nosectionpage}
+\DeclareBoolOption[false]{nofooter}
+\ProcessKeyvalOptions*
+
+% Resolve named accent preset
+\def\dynamics@resolvepreset{%
+  \ifx\dynamics@preset\@empty\else
+    \def\dynamics@tmp{crimson}\ifx\dynamics@preset\dynamics@tmp\def\dynamics@accent{CE1522}\fi
+    \def\dynamics@tmp{blue}\ifx\dynamics@preset\dynamics@tmp\def\dynamics@accent{0078D4}\fi
+    \def\dynamics@tmp{green}\ifx\dynamics@preset\dynamics@tmp\def\dynamics@accent{107C10}\fi
+    \def\dynamics@tmp{purple}\ifx\dynamics@preset\dynamics@tmp\def\dynamics@accent{5C2D91}\fi
+    \def\dynamics@tmp{orange}\ifx\dynamics@preset\dynamics@tmp\def\dynamics@accent{D83B01}\fi
+  \fi
+}
+\dynamics@resolvepreset
+
+% Resolve language strings & SI decimal marker
+\def\dynamics@sectionlabel{SECTION}
+\def\dynamics@sourcelabel{Source}
+\sisetup{
+  output-decimal-marker={.},
+  per-mode=symbol,
+  detect-all
+}
+
+\def\dynamics@tmp{pt}
+\ifx\dynamics@lang\dynamics@tmp
+  \def\dynamics@sectionlabel{SE\c{C}\~{A}O}
+  \def\dynamics@sourcelabel{Fonte}
+  \sisetup{
+    output-decimal-marker={,},
+    per-mode=symbol,
+    detect-all
+  }
+\fi
+
+% --------------------------------------------------------------------------
+% 3. COLOR TOKENS (1:1 with dynamics-ui.css)
+% --------------------------------------------------------------------------
+\definecolor{dynamicsBg}{HTML}{FFFFFF}
+\definecolor{dynamicsSurface}{HTML}{FAFAFA}
+\definecolor{dynamicsText}{HTML}{000000}
+\definecolor{dynamicsMuted}{HTML}{555555}
+\definecolor{dynamicsBorder}{HTML}{000000}
+\definecolor{dynamicsBorderSubtle}{HTML}{D4D4D4}
+\definecolor{dynamicsHover}{HTML}{EDEBE9}
+
+\definecolor{dynamicsHighlight}{HTML}{\dynamics@accent}
+\definecolor{dynamicsHighlightText}{HTML}{FFFFFF}
+
+\definecolor{dynamicsSuccess}{HTML}{107C10}
+\definecolor{dynamicsWarning}{HTML}{D97706}
+\definecolor{dynamicsDanger}{HTML}{CE1522}
+
+% Dynamically change accent color anywhere
+\newcommand{\dynamicsaccent}[1]{%
+  \definecolor{dynamicsHighlight}{HTML}{#1}%
+}
+
+% Optional cover logo (e.g. \dynamicslogo[1.2cm]{ufpr-logo.png})
+\def\dynamics@logopath{}
+\def\dynamics@logoheight{1.15cm}
+\newcommand{\dynamicslogo}[2][1.15cm]{%
+  \def\dynamics@logoheight{#1}%
+  \def\dynamics@logopath{#2}%
+}
+
+% --------------------------------------------------------------------------
+% 4. TYPOGRAPHY (Works on pdfLaTeX, XeLaTeX, LuaLaTeX & Overleaf)
+% --------------------------------------------------------------------------
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[utf8]{inputenc}
+  \IfFileExists{carlito.sty}{%
+    \RequirePackage[sfdefault]{carlito}%
+  }{%
+    \RequirePackage[scaled]{helvet}%
+    \renewcommand{\familydefault}{\sfdefault}%
+  }
+\else
+  \RequirePackage{fontspec}
+  \IfFontExistsTF{Segoe UI}{%
+    \setsansfont{Segoe UI}%
+  }{%
+    \IfFontExistsTF{Carlito}{%
+      \setsansfont{Carlito}%
+    }{%
+      \IfFontExistsTF{Liberation Sans}{%
+        \setsansfont{Liberation Sans}%
+      }{}%
+    }%
+  }
+  \renewcommand{\familydefault}{\sfdefault}
+\fi
+
+\usefonttheme{professionalfonts}
+
+% --------------------------------------------------------------------------
+% 5. BASE BEAMER COLORS & FONTS
+% --------------------------------------------------------------------------
+\setbeamercolor{normal text}{fg=dynamicsText,bg=dynamicsBg}
+\setbeamercolor{structure}{fg=dynamicsText}
+\setbeamercolor{alerted text}{fg=dynamicsHighlight}
+\setbeamercolor{background canvas}{bg=dynamicsBg}
+\setbeamercolor{frametitle}{fg=dynamicsBg,bg=dynamicsText}
+\setbeamercolor{framesubtitle}{fg=dynamicsBorderSubtle,bg=dynamicsText}
+\setbeamercolor{footline}{fg=dynamicsMuted,bg=dynamicsBg}
+\setbeamercolor{title}{fg=dynamicsText}
+\setbeamercolor{subtitle}{fg=dynamicsMuted}
+\setbeamercolor{author}{fg=dynamicsText}
+\setbeamercolor{institute}{fg=dynamicsMuted}
+\setbeamercolor{date}{fg=dynamicsMuted}
+\setbeamercolor{caption name}{fg=dynamicsText}
+\setbeamercolor{section in toc}{fg=dynamicsText}
+\setbeamercolor{subsection in toc}{fg=dynamicsMuted}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\normalfont}
+\setbeamerfont{author}{size=\small,series=\bfseries}
+\setbeamerfont{institute}{size=\footnotesize,series=\normalfont}
+\setbeamerfont{date}{size=\footnotesize,series=\normalfont}
+\setbeamerfont{frametitle}{size=\normalsize,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\scriptsize,series=\normalfont}
+\setbeamerfont{footline}{size=\tiny,series=\normalfont}
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamerfont{caption name}{size=\scriptsize,series=\bfseries}
+
+% Remove default navigation icons & set balanced horizontal margins
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=1.0cm, text margin right=1.0cm}
+
+% --------------------------------------------------------------------------
+% 6. TOP BAR (FRAMETITLE) — Mirrors .top-bar
+% --------------------------------------------------------------------------
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.05cm,dp=0pt,leftskip=0pt,rightskip=0pt]{frametitle}%
+    \begin{tikzpicture}
+      \useasboundingbox (0,0) rectangle (\paperwidth,1.05cm);
+      % Full black top bar
+      \fill[dynamicsText] (0,0) rectangle (\paperwidth,1.05cm);
+      % Sharp left accent stripe
+      \fill[dynamicsHighlight] (0,0) rectangle (0.18cm,1.05cm);
+      % Frame title (uppercase, bold, crisp)
+      \node[anchor=west,text=dynamicsBg,font=\usebeamerfont{frametitle}]
+        at (0.95cm,0.525cm) {\MakeUppercase{\insertframetitle}};
+      % Optional subtitle or current section on the right
+      \ifx\insertframesubtitle\@empty
+        \ifx\insertsectionhead\@empty\else
+          \node[anchor=east,text=dynamicsBorderSubtle,font=\usebeamerfont{framesubtitle}]
+            at (\paperwidth-0.95cm,0.525cm) {\insertsectionhead};
+        \fi
+      \else
+        \node[anchor=east,text=dynamicsBorderSubtle,font=\usebeamerfont{framesubtitle}]
+          at (\paperwidth-0.95cm,0.525cm) {\insertframesubtitle};
+      \fi
+    \end{tikzpicture}%
+  \end{beamercolorbox}%
+  \vspace{0.2cm}%
+}
+
+% --------------------------------------------------------------------------
+% 7. FOOTLINE — Minimal border + sharp slide counter badge
+% --------------------------------------------------------------------------
+\ifdynamics@nofooter
+  \setbeamertemplate{footline}{}
+\else
+  \setbeamertemplate{footline}{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=0.65cm,dp=0pt,leftskip=0pt,rightskip=0pt]{footline}%
+      \begin{tikzpicture}
+        \useasboundingbox (0,0) rectangle (\paperwidth,0.65cm);
+        \draw[dynamicsBorderSubtle,line width=0.5pt] (0,0.62cm) -- (\paperwidth,0.62cm);
+        \node[anchor=west,text=dynamicsMuted,font=\usebeamerfont{footline}]
+          at (1.0cm,0.31cm) {%
+            \insertshorttitle%
+            \ifx\insertshortauthor\@empty\else\quad\textbar\quad\insertshortauthor\fi
+          };
+        % Sharp counter badge (mirrors .gallery-counter)
+        \node[anchor=east,fill=dynamicsText,text=dynamicsBg,
+              inner xsep=5pt,inner ysep=2.5pt,font=\tiny\bfseries]
+          at (\paperwidth-1.0cm,0.31cm) {\insertframenumber\,/\,\inserttotalframenumber};
+      \end{tikzpicture}%
+    \end{beamercolorbox}%
+  }
+\fi
+
+% --------------------------------------------------------------------------
+% 8. TITLE PAGE — High-contrast Dynamics UI Cover (+ optional Logo)
+% --------------------------------------------------------------------------
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % Top bar
+    \fill[dynamicsText] (current page.north west) rectangle
+      ([yshift=-1.15cm]current page.north east);
+    \fill[dynamicsHighlight] (current page.north west) rectangle
+      ([xshift=0.22cm,yshift=-1.15cm]current page.north west);
+    \node[anchor=west,text=dynamicsBg,font=\scriptsize\bfseries]
+      at ([xshift=1.0cm,yshift=-0.575cm]current page.north west)
+      {\MakeUppercase{\insertinstitute}};
+    \node[anchor=east,text=dynamicsBorderSubtle,font=\scriptsize]
+      at ([xshift=-1.0cm,yshift=-0.575cm]current page.north east)
+      {\insertdate};
+
+    % Main title block
+    \node[anchor=north west,text width=\paperwidth-2.4cm,align=left,
+          text=dynamicsText,font=\usebeamerfont{title}]
+      (maintitle) at ([xshift=1.0cm,yshift=-2.3cm]current page.north west)
+      {\MakeUppercase{\inserttitle}};
+
+    % Sharp accent divider
+    \fill[dynamicsHighlight]
+      ([yshift=-0.35cm]maintitle.south west) rectangle
+      ([xshift=2.6cm,yshift=-0.47cm]maintitle.south west);
+
+    % Subtitle
+    \ifx\insertsubtitle\@empty\else
+      \node[anchor=north west,text width=\paperwidth-2.4cm,align=left,
+            text=dynamicsMuted,font=\usebeamerfont{subtitle}]
+        at ([yshift=-0.75cm]maintitle.south west)
+        {\insertsubtitle};
+    \fi
+
+    % Optional institutional logo (bottom-right, above divider line)
+    \ifx\dynamics@logopath\@empty\else
+      \node[anchor=south east,inner sep=0pt]
+        at ([xshift=-1.0cm,yshift=1.95cm]current page.south east)
+        {\includegraphics[height=\dynamics@logoheight,keepaspectratio]{\dynamics@logopath}};
+    \fi
+
+    % Bottom author box (crisp 1pt top rule)
+    \draw[dynamicsBorder,line width=0.8pt]
+      ([xshift=1.0cm,yshift=1.75cm]current page.south west) --
+      ([xshift=-1.0cm,yshift=1.75cm]current page.south east);
+    \node[anchor=north west,text width=\paperwidth-2.4cm,align=left,
+          text=dynamicsText,font=\usebeamerfont{author}]
+      at ([xshift=1.0cm,yshift=1.55cm]current page.south west)
+      {\insertauthor};
+  \end{tikzpicture}%
+}
+
+% --------------------------------------------------------------------------
+% 9. TABLE OF CONTENTS — Numbered Sharp Badges
+% --------------------------------------------------------------------------
+\setbeamertemplate{section in toc}{%
+  \leavevmode%
+  \tikz[baseline=(num.base)]{%
+    \node[fill=dynamicsText,text=dynamicsBg,inner sep=2pt,
+          minimum size=0.42cm,font=\scriptsize\bfseries] (num)
+      {\inserttocsectionnumber};%
+  }\hspace{0.35cm}%
+  {\normalsize\bfseries\color{dynamicsText}\inserttocsection}\par\vspace{0.22cm}%
+}
+
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\hspace{0.82cm}%
+  \raisebox{0.18ex}{\tikz\fill[dynamicsHighlight] (0,0) rectangle (0.11cm,0.11cm);}%
+  \hspace{0.2cm}{\small\color{dynamicsMuted}\inserttocsubsection}\par\vspace{0.1cm}%
+}
+
+% --------------------------------------------------------------------------
+% 10. SECTION DIVIDER SLIDE
+% --------------------------------------------------------------------------
+\ifdynamics@nosectionpage\else
+  \AtBeginSection[]{%
+    \begin{frame}[plain]
+      \begin{tikzpicture}[remember picture,overlay]
+        \fill[dynamicsText] (current page.south west) rectangle
+          ([xshift=0.35cm]current page.north west);
+        \fill[dynamicsHighlight] ([yshift=-3.6cm]current page.north west) rectangle
+          ([xshift=0.35cm,yshift=-5.1cm]current page.north west);
+        \node[anchor=west,fill=dynamicsHighlight,text=dynamicsHighlightText,
+              inner xsep=6pt,inner ysep=3pt,font=\scriptsize\bfseries]
+          at ([xshift=1.2cm,yshift=-3.2cm]current page.north west)
+          {\dynamics@sectionlabel\ \thesection};
+        \node[anchor=north west,text width=\paperwidth-2.6cm,align=left,
+              text=dynamicsText,font=\Large\bfseries]
+          at ([xshift=1.2cm,yshift=-3.75cm]current page.north west)
+          {\MakeUppercase{\insertsection}};
+        \draw[dynamicsBorder,line width=0.8pt]
+          ([xshift=1.2cm,yshift=1.4cm]current page.south west) --
+          ([xshift=-1.0cm,yshift=1.4cm]current page.south east);
+      \end{tikzpicture}
+    \end{frame}
+  }
+\fi
+
+% --------------------------------------------------------------------------
+% 11. LISTS (ITEMIZE & ENUMERATE) — Sharp 0px Geometry
+% --------------------------------------------------------------------------
+\setbeamertemplate{itemize item}{%
+  \raisebox{0.18ex}{\tikz\fill[dynamicsHighlight] (0,0) rectangle (0.14cm,0.14cm);}%
+}
+\setbeamertemplate{itemize subitem}{%
+  \raisebox{0.18ex}{\tikz\draw[dynamicsText,line width=0.7pt] (0,0) rectangle (0.13cm,0.13cm);}%
+}
+\setbeamertemplate{itemize subsubitem}{%
+  \raisebox{0.25ex}{\tikz\fill[dynamicsMuted] (0,0) rectangle (0.12cm,0.05cm);}%
+}
+
+\setbeamertemplate{enumerate item}{%
+  \tikz[baseline=(char.base)]{%
+    \node[fill=dynamicsText,text=dynamicsBg,inner sep=1.8pt,
+          minimum size=0.34cm,font=\tiny\bfseries] (char) {\insertenumlabel};%
+  }%
+}
+\setbeamertemplate{enumerate subitem}{%
+  \tikz[baseline=(char.base)]{%
+    \node[draw=dynamicsBorder,line width=0.6pt,text=dynamicsText,inner sep=1.5pt,
+          minimum size=0.32cm,font=\tiny\bfseries] (char) {\insertsubenumlabel};%
+  }%
+}
+
+% --------------------------------------------------------------------------
+% 12. BLOCKS, CARDS & EQUATIONS — No Hyphenation, Crisp 0px Geometry
+% --------------------------------------------------------------------------
+\renewenvironment{block}[1]{%
+  \begin{tcolorbox}[
+    enhanced,
+    sharp corners,
+    boxrule=0.8pt,
+    colframe=dynamicsBorder,
+    colback=dynamicsBg,
+    colbacktitle=dynamicsText,
+    coltitle=dynamicsBg,
+    fonttitle=\scriptsize\bfseries,
+    title={\MakeUppercase{#1}},
+    halign=flush left,
+    toptitle=3pt,
+    bottomtitle=3pt,
+    left=8pt,right=8pt,top=5pt,bottom=5pt,
+    before skip=4pt,after skip=4pt
+  ]%
+}{%
+  \end{tcolorbox}%
+}
+
+\renewenvironment{alertblock}[1]{%
+  \begin{tcolorbox}[
+    enhanced,
+    sharp corners,
+    boxrule=0.8pt,
+    colframe=dynamicsHighlight,
+    colback=dynamicsBg,
+    colbacktitle=dynamicsHighlight,
+    coltitle=dynamicsHighlightText,
+    fonttitle=\scriptsize\bfseries,
+    title={\MakeUppercase{#1}},
+    halign=flush left,
+    toptitle=3pt,
+    bottomtitle=3pt,
+    left=8pt,right=8pt,top=5pt,bottom=5pt,
+    before skip=4pt,after skip=4pt
+  ]%
+}{%
+  \end{tcolorbox}%
+}
+
+\renewenvironment{exampleblock}[1]{%
+  \begin{tcolorbox}[
+    enhanced,
+    sharp corners,
+    boxrule=0.8pt,
+    colframe=dynamicsSuccess,
+    colback=dynamicsBg,
+    colbacktitle=dynamicsSuccess,
+    coltitle=dynamicsBg,
+    fonttitle=\scriptsize\bfseries,
+    title={\MakeUppercase{#1}},
+    halign=flush left,
+    toptitle=3pt,
+    bottomtitle=3pt,
+    left=8pt,right=8pt,top=5pt,bottom=5pt,
+    before skip=4pt,after skip=4pt
+  ]%
+}{%
+  \end{tcolorbox}%
+}
+
+% Subtle Card (mirrors .product-card with left accent)
+\newtcolorbox{dynamicscard}[1][]{
+  enhanced,
+  sharp corners,
+  boxrule=0.6pt,
+  colframe=dynamicsBorderSubtle,
+  colback=dynamicsSurface,
+  borderline west={2.5pt}{0pt}{dynamicsHighlight},
+  halign=flush left,
+  left=9pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=4pt,after skip=4pt,
+  #1
+}
+
+% Dashed Callout Note (mirrors .coupon-box / .dropzone)
+\newtcolorbox{dynamicsnote}[1][]{
+  enhanced,
+  sharp corners,
+  boxrule=0pt,
+  frame hidden,
+  colback=dynamicsSurface,
+  borderline={0.8pt}{0pt}{dynamicsBorder,dashed},
+  halign=flush left,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=4pt,after skip=4pt,
+  #1
+}
+
+% Equation / Formula Highlight Box (for key laws, transfer functions, etc.)
+\newtcolorbox{dynamicseq}[1][]{
+  enhanced,
+  sharp corners,
+  boxrule=0.7pt,
+  colframe=dynamicsBorder,
+  colback=dynamicsSurface,
+  borderline west={2.5pt}{0pt}{dynamicsHighlight},
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  before skip=4pt,after skip=4pt,
+  #1
+}
+
+% --------------------------------------------------------------------------
+% 13. ENGINEERING PLOTS & CIRCUITS (PGFPLOTS + CIRCUITIKZ)
+% --------------------------------------------------------------------------
+\pgfplotsset{
+  dynamicsplot/.style={
+    width=\linewidth,
+    height=4.8cm,
+    axis line style={dynamicsText, line width=0.8pt},
+    tick style={dynamicsText, line width=0.6pt},
+    tick label style={font=\scriptsize, text=dynamicsText},
+    label style={font=\scriptsize\bfseries, text=dynamicsText},
+    title style={font=\scriptsize\bfseries, text=dynamicsText},
+    grid=major,
+    grid style={dynamicsBorderSubtle, line width=0.4pt},
+    legend style={
+      draw=dynamicsBorder,
+      fill=dynamicsBg,
+      font=\tiny,
+      rounded corners=0pt,
+      cells={anchor=west}
+    },
+    cycle list={
+      {dynamicsHighlight, very thick},
+      {dynamicsText, thick, dashed},
+      {dynamicsSuccess, thick},
+      {dynamicsMuted, thick, dotted}
+    }
+  }
+}
+
+\ctikzset{
+  bipoles/thickness=1.2,
+  line width=0.7pt
+}
+
+% --------------------------------------------------------------------------
+% 14. HELPER MACROS FOR FAST CONTENT AUTHORING
+% --------------------------------------------------------------------------
+
+% Uppercase Section Label inside a frame (mirrors .section-title)
+\newcommand{\dynamicssection}[1]{%
+  \par\vspace{2pt}%
+  {\scriptsize\bfseries\color{dynamicsText}\MakeUppercase{#1}}%
+  \par\vspace{4pt}%
+}
+
+% Sharp Badge / Tag (default: highlight)
+\newcommand{\dynamicsbadge}[2][dynamicsHighlight]{%
+  \tikz[baseline=(b.base)]{%
+    \node[fill=#1,text=dynamicsBg,inner xsep=4.5pt,inner ysep=1.8pt,
+          font=\tiny\bfseries] (b) {\MakeUppercase{#2}};%
+  }%
+}
+
+% KPI Metric Box (Equal height, sharp top accent bar)
+\newcommand{\dynamicskpi}[2]{%
+  \begin{tcolorbox}[
+    enhanced,sharp corners,boxrule=0.8pt,
+    colframe=dynamicsBorder,colback=dynamicsBg,
+    borderline north={2.5pt}{0pt}{dynamicsHighlight},
+    valign=center,
+    left=8pt,right=8pt,top=8pt,bottom=7pt,
+    before skip=2pt,after skip=2pt
+  ]
+    {\Large\bfseries\color{dynamicsText}#1\strut}\par\vspace{2pt}
+    {\tiny\bfseries\color{dynamicsMuted}\MakeUppercase{#2}\strut}
+  \end{tcolorbox}%
+}
+
+% Bordered Figure Helper: \dynamicsfigure[width]{image-path}{caption}
+\newcommand{\dynamicsfigure}[3][0.85\linewidth]{%
+  \begin{figure}
+    \centering
+    \begin{tcolorbox}[
+      enhanced,sharp corners,boxrule=0.7pt,
+      colframe=dynamicsBorder,colback=dynamicsSurface,
+      left=4pt,right=4pt,top=4pt,bottom=4pt,
+      width=#1,halign=center
+    ]
+      \includegraphics[width=\linewidth,keepaspectratio]{#2}
+    \end{tcolorbox}
+    \vspace{-4pt}
+    \caption{#3}
+  \end{figure}
+}
+
+% Bordered Figure with Source: \dynamicsfiguresource[width]{path}{caption}{source}
+\newcommand{\dynamicsfiguresource}[4][0.85\linewidth]{%
+  \begin{figure}
+    \centering
+    \begin{tcolorbox}[
+      enhanced,sharp corners,boxrule=0.7pt,
+      colframe=dynamicsBorder,colback=dynamicsSurface,
+      left=4pt,right=4pt,top=4pt,bottom=4pt,
+      width=#1,halign=center
+    ]
+      \includegraphics[width=\linewidth,keepaspectratio]{#2}
+    \end{tcolorbox}
+    \vspace{-4pt}
+    \caption{#3}\vspace{-2pt}
+    {\tiny\color{dynamicsMuted}\dynamics@sourcelabel: #4}
+  \end{figure}
+}
+
+% Dynamics Table Header Cell Helper
+\newcommand{\dynamicsheader}[1]{%
+  \cellcolor{dynamicsText}\textcolor{dynamicsBg}{\scriptsize\bfseries\MakeUppercase{#1}}%
+}
+
+% Compact References Environment (IEEE/ABNT friendly)
+\newcounter{dynamicsrefnum}
+\newenvironment{dynamicsrefs}{%
+  \setcounter{dynamicsrefnum}{0}%
+  \begin{list}{%
+    \tikz[baseline=(r.base)]{%
+      \node[fill=dynamicsText,text=dynamicsBg,inner xsep=3pt,inner ysep=1.2pt,
+            font=\tiny\bfseries] (r) {\arabic{dynamicsrefnum}};%
+    }%
+  }{%
+    \usecounter{dynamicsrefnum}%
+    \setlength{\leftmargin}{0.75cm}%
+    \setlength{\labelsep}{0.2cm}%
+    \setlength{\itemsep}{4pt}%
+    \footnotesize\raggedright%
+  }%
+}{%
+  \end{list}%
+}
+
+% End of beamerthemedynamics.sty
