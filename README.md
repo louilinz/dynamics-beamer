@@ -1,23 +1,43 @@
 # Dynamics Beamer
 
-A sharp, high-contrast **LaTeX Beamer** theme for engineering and academic presentations — mirroring the visual language and color tokens of [Dynamics UI](https://github.com/louilinz/dynamics-ui) (black-on-white aesthetic, `0px` sharp geometry, crisp `1px` borders, dark top bar, and a configurable accent color).
+**Live Slide Gallery:** https://louilinz.github.io/dynamics-beamer/  
+**Compiled PDF Showcase:** https://louilinz.github.io/dynamics-beamer/showcase.pdf  
+**Web Design System:** https://louilinz.github.io/dynamics-ui/
 
-Built for teams who want to separate **visual design** from **slide content**, with native bilingual support (`en` / `pt`) and out-of-the-box styling for Electrical Engineering (`siunitx`, `circuitikz`, and `pgfplots`).
+A sharp, high-contrast **LaTeX Beamer** theme for academic and engineering presentations — mirroring the visual language and color tokens of [Dynamics UI](https://github.com/louilinz/dynamics-ui) (black-on-white aesthetic, `0px` sharp geometry, crisp `1px` borders, dark top bar, and a configurable accent color).
+
+Built for teams who want to separate **visual design** from **slide content**, with native bilingual support (`en` / `pt`) and out-of-the-box styling for **Mathematics**, **Physics**, and **Electrical & Electronics Engineering** (`siunitx`, `circuitikz`, and `pgfplots`).
+
+## Visual Preview
+
+| Cover | Blocks & Cards |
+| :---: | :---: |
+| ![Cover](https://louilinz.github.io/dynamics-beamer/slides/slide-01.png) | ![Blocks & Cards](https://louilinz.github.io/dynamics-beamer/slides/slide-05.png) |
+
+| Mathematics (Taylor Series & Fourier) | Physics (Maxwell & Damped Wave) |
+| :---: | :---: |
+| ![Mathematics](https://louilinz.github.io/dynamics-beamer/slides/slide-08.png) | ![Physics](https://louilinz.github.io/dynamics-beamer/slides/slide-10.png) |
+
+| Electrical Engineering (RC Filter) | Electronics (Inverting Op-Amp) |
+| :---: | :---: |
+| ![Electrical Engineering](https://louilinz.github.io/dynamics-beamer/slides/slide-12.png) | ![Electronics Engineering](https://louilinz.github.io/dynamics-beamer/slides/slide-13.png) |
 
 ## Structure
 
 ```text
 dynamics-beamer/
-├── beamerthemedynamics.sty   # Complete Beamer theme (tokens, layout, plots, macros)
-├── showcase.tex              # Full English styleguide showcasing every component
-├── template.tex              # Clean Portuguese starter template (ready for UFPR / group work)
-├── .gitignore                # Standard LaTeX build exclusions
-└── README.md                 # Documentation and AI prompt reference
+├── beamerthemedynamics.sty          # Complete Beamer theme (tokens, layout, plots, macros)
+├── showcase.tex                     # Full English styleguide (Math, Physics, EE & Electronics)
+├── template.tex                     # Clean Portuguese starter template (ready for UFPR / group work)
+├── site/index.html                  # Dynamics UI-styled live slide gallery for GitHub Pages
+├── .github/workflows/               # Auto-compiles showcase.tex to PDF + PNG previews on push
+├── .gitignore                       # Standard LaTeX build exclusions
+└── README.md                        # Documentation and AI prompt reference
 ```
 
 ## Quick Start (Overleaf or Local)
 
-1. Import this repository into **Overleaf** (or copy `beamerthemedynamics.sty` and `template.tex` into your project).
+1. Click **"Use this template"** on GitHub or import this repository into **Overleaf** (or copy `beamerthemedynamics.sty` and `template.tex` into your project).
 2. Compile with **pdfLaTeX** (Overleaf default), **XeLaTeX**, or **LuaLaTeX**:
    * **XeLaTeX / LuaLaTeX:** automatically uses `Segoe UI` if available (falling back to `Carlito` / `Liberation Sans`).
    * **pdfLaTeX:** automatically uses `Carlito` with zero extra configuration.
@@ -79,5 +99,5 @@ Paste this prompt alongside your content when asking an AI to draft slides in yo
 > Do not override colors, fonts, or manual spacing — focus strictly on content using the theme's environments and macros:
 > - `block`, `alertblock`, `exampleblock`, `dynamicscard`, `dynamicsnote`, `dynamicseq`, `dynamicsrefs`
 > - `\dynamicssection{...}`, `\dynamicsbadge{...}`, `\dynamicskpi{value}{label}`, `\dynamicsheader{...}`, `\dynamicsfiguresource[width]{file}{caption}{source}`
-> - Use `siunitx` (`\qty{...}{...}`), `circuitikz`, and `pgfplots` with `dynamicsplot` for engineering content.
+> - Use `siunitx` (`\qty{...}{...}`), `circuitikz`, and `pgfplots` with `dynamicsplot` for Math, Physics, and Engineering content.
 > - Use `columns` (`[T,onlytextwidth]`) for side-by-side comparisons and keep each slide concise.

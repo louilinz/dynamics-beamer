@@ -7,6 +7,7 @@
 
 \usetheme[preset=crimson,lang=en]{dynamics}
 
+\usepackage{amsmath}
 \usepackage{listings}
 
 % Minimal sharp-corner code listing style
@@ -23,7 +24,7 @@
 
 % Presentation metadata
 \title{Dynamics UI for Presentations}
-\subtitle{A sharp, high-contrast LaTeX Beamer theme for engineering and technical talks}
+\subtitle{A sharp, high-contrast LaTeX Beamer theme for Math, Physics, and Electrical Engineering}
 \author{Luiz Felipe Linzmeyer \and Team Member 1 \and Team Member 2}
 \institute{Department of Electrical Engineering — Styleguide}
 \date{\today}
@@ -47,7 +48,7 @@
 \end{frame}
 
 % ==========================================================================
-\section{Design Principles}
+\section{Design Principles \& Components}
 % ==========================================================================
 
 \begin{frame}{System Principles}{Design Tokens}
@@ -75,10 +76,6 @@
     \end{column}
   \end{columns}
 \end{frame}
-
-% ==========================================================================
-\section{UI Components}
-% ==========================================================================
 
 \begin{frame}{Blocks and Cards}{Containers}
   \begin{columns}[T,onlytextwidth]
@@ -139,24 +136,109 @@
 \end{frame}
 
 % ==========================================================================
-\section{Engineering & Technical Content}
+\section{Mathematics}
 % ==========================================================================
 
-\begin{frame}{Circuits and Vector Plots}{Electrical Engineering}
+\begin{frame}{Series Expansion and Transforms}{Mathematics}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Taylor Series Theorem}
+        Any smooth function $f \in C^{\infty}$ can be approximated locally around $a = 0$ by a polynomial of degree $n$.
+      \end{block}
+      \begin{dynamicseq}
+        \[
+          \sin(x) = \sum_{k=0}^{\infty} \frac{(-1)^k x^{2k+1}}{(2k+1)!} \approx x - \frac{x^3}{6}
+        \]
+      \end{dynamicseq}
+      \begin{dynamicseq}
+        \[
+          \mathcal{F}\{x(t)\} = \int_{-\infty}^{\infty} x(t)\, e^{-j\omega t}\, dt
+        \]
+      \end{dynamicseq}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \dynamicssection{Local Approximation of $\sin(x)$}
+      \begin{tikzpicture}
+        \begin{axis}[
+          dynamicsplot,
+          xlabel={$x$ (rad)},
+          ylabel={$f(x)$},
+          xmin=-3.14, xmax=3.14,
+          ymin=-1.5, ymax=1.5,
+          legend pos=north west
+        ]
+          \addplot[domain=-3.14:3.14, samples=100] {sin(deg(x))};
+          \addlegendentry{$\sin(x)$}
+          \addplot[domain=-3.14:3.14, samples=100] {x - (x^3)/6};
+          \addlegendentry{$P_3(x) = x - x^3/6$}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\section{Physics}
+% ==========================================================================
+
+\begin{frame}{Electromagnetism and Wave Propagation}{Physics}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \dynamicssection{Maxwell's Equations (Differential)}
+      \begin{dynamicseq}
+        \begin{align*}
+          \nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0}, &
+          \nabla \cdot \mathbf{B} &= 0 \\
+          \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t}, &
+          \nabla \times \mathbf{B} &= \mu_0 \mathbf{J} + \mu_0 \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t}
+        \end{align*}
+      \end{dynamicseq}
+      \begin{dynamicscard}
+        \textbf{Vacuum Constants (\texttt{siunitx}):}\\
+        $c = \qty{2.998e8}{\meter\per\second}$,\;
+        $\varepsilon_0 = \qty{8.854e-12}{\farad\per\meter}$
+      \end{dynamicscard}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \dynamicssection{Damped Harmonic Wave}
+      \begin{tikzpicture}
+        \begin{axis}[
+          dynamicsplot,
+          xlabel={Time $t$ (\unit{\second})},
+          ylabel={Amplitude $E(t)$ (\unit{\volt\per\meter})},
+          xmin=0, xmax=6,
+          ymin=-1.1, ymax=1.15,
+          legend pos=north east
+        ]
+          \addplot[domain=0:6, samples=140] {exp(-0.35*x)*cos(deg(4*x))};
+          \addlegendentry{$e^{-0.35t}\cos(4t)$}
+          \addplot[domain=0:6, samples=80] {exp(-0.35*x)};
+          \addlegendentry{Envelope $e^{-0.35t}$}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==========================================================================
+\section{Electrical \& Electronics Engineering}
+% ==========================================================================
+
+\begin{frame}{Passive Filters and Transient Response}{Electrical Engineering}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.46\textwidth}
       \dynamicssection{RC Low-Pass Filter (\texttt{circuitikz})}
-      \vspace{0.2cm}
+      \vspace{0.15cm}
       \centering
-      \begin{circuitikz}[scale=0.88, transform shape]
-        \draw (0,0) to[sV, l=$v_{\text{in}}(t)$] (0,2.4)
-              to[R, l=$R = \qty{1}{\kilo\ohm}$] (3.2,2.4)
+      \begin{circuitikz}[scale=0.86, transform shape]
+        \draw (0,0) to[sV, l=$v_{\text{in}}(t)$] (0,2.3)
+              to[R, l=$R = \qty{1}{\kilo\ohm}$] (3.2,2.3)
               to[C, l=$C = \qty{1}{\micro\farad}$, v=$v_{\text{out}}$] (3.2,0)
               -- (0,0);
-        \draw (3.2,2.4) -- (4.0,2.4) node[ocirc]{};
+        \draw (3.2,2.3) -- (4.0,2.3) node[ocirc]{};
         \draw (3.2,0) -- (4.0,0) node[ocirc]{};
       \end{circuitikz}
-      \vspace{0.25cm}
+      \vspace{0.2cm}
       \begin{dynamicseq}
         \[
           H(s) = \frac{V_{\text{out}}(s)}{V_{\text{in}}(s)} = \frac{1}{1 + sRC}, \quad f_c = \qty{159.2}{\hertz}
@@ -184,26 +266,46 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}[fragile]{Code and Mathematical Models}{Technical Details}
+\begin{frame}[fragile]{Analog Electronics and Simulation}{Electronics Engineering}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.52\textwidth}
-      \dynamicssection{Simulation Snippet}
+    \begin{column}{0.48\textwidth}
+      \dynamicssection{Inverting Op-Amp Stage}
+      \vspace{0.15cm}
+      \centering
+      \begin{circuitikz}[scale=0.82, transform shape]
+        \draw (0,0) node[op amp] (opamp) {}
+              (opamp.-) to[R, l_=$R_1$, -o] ++(-2.2,0) node[left] {$v_{\text{in}}$}
+              (opamp.+) -- ++(-0.5,0) node[ground] {}
+              (opamp.-) -- ++(0,1.2) coordinate (fb)
+              to[R, l=$R_f$] (fb -| opamp.out) -- (opamp.out)
+              (opamp.out) to[short, *-o] ++(0.9,0) node[right] {$v_{\text{out}}$};
+      \end{circuitikz}
+      \vspace{0.15cm}
+      \begin{dynamicseq}
+        \[
+          A_v = \frac{v_{\text{out}}}{v_{\text{in}}} = -\frac{R_f}{R_1} = -10 \quad (\qty{20}{\decibel})
+        \]
+      \end{dynamicseq}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \dynamicssection{Design Verification (Python)}
 \begin{lstlisting}[language=Python]
 import numpy as np
 
-R, C = 1e3, 1e-6
-fc = 1 / (2 * np.pi * R * C)
-print(f"Cutoff frequency: {fc:.2f} Hz")
+R1, Rf = 10e3, 100e3
+Av = -Rf / R1
+Av_dB = 20 * np.log10(abs(Av))
+print(f"Gain: {Av:.1f} V/V ({Av_dB:.1f} dB)")
 \end{lstlisting}
-    \end{column}
-    \begin{column}{0.44\textwidth}
-      \dynamicssection{Key Formulation}
-      \begin{dynamicseq}
-        \[
-          \mathcal{F}\{x(t)\} = \int_{-\infty}^{\infty} x(t)\, e^{-j\omega t}\, dt
-        \]
-        \scriptsize Continuous-time Fourier transform used for spectral analysis.
-      \end{dynamicseq}
+      \vspace{0.15cm}
+      \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.48\textwidth}
+          \dynamicskpi{\qty{10}{\kilo\ohm}}{Input $R_1$}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+          \dynamicskpi{\qty{100}{\kilo\ohm}}{Feedback $R_f$}
+        \end{column}
+      \end{columns}
     \end{column}
   \end{columns}
 \end{frame}
@@ -217,7 +319,7 @@ print(f"Cutoff frequency: {fc:.2f} Hz")
   \begin{dynamicsrefs}
     \item SEDRA, A. S.; SMITH, K. C. \textit{Microelectronic Circuits}. 8th ed. Oxford University Press, 2020.
     \item NILSSON, J. W.; RIEDEL, S. A. \textit{Electric Circuits}. 11th ed. Pearson, 2019.
-    \item OGATA, K. \textit{Modern Control Engineering}. 5th ed. Prentice Hall, 2010.
+    \item GRIFFITHS, D. J. \textit{Introduction to Electrodynamics}. 4th ed. Cambridge University Press, 2017.
     \item OPPENHEIM, A. V.; WILLSKY, A. S. \textit{Signals and Systems}. 2nd ed. Prentice Hall, 1997.
   \end{dynamicsrefs}
 \end{frame}
